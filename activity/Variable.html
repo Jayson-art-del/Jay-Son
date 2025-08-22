@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Arithmetic Calculator</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Use Inter as the default font */
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <!-- Main container with a card-like appearance -->
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md mx-4">
+      <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
+        Arithmetic Calculator
+      </h1>
+
+      <!-- Input form -->
+      <div class="space-y-4">
+        <div>
+          <label
+            for="userName"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Your Name:</label
+          >
+          <input
+            type="text"
+            id="userName"
+            placeholder="e.g., Alex"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
+        <div>
+          <label
+            for="baseNumber"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Base Number (optional):</label
+          >
+          <input
+            type="number"
+            id="baseNumber"
+            placeholder="Default is 42"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
+        <div>
+          <label
+            for="userNumber"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Your Number:</label
+          >
+          <input
+            type="number"
+            id="userNumber"
+            placeholder="e.g., 10"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
+      </div>
+
+      <!-- Calculate button -->
+      <button
+        id="calculateBtn"
+        class="w-full bg-blue-600 text-white font-semibold py-3 mt-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105"
+      >
+        Calculate
+      </button>
+
+      <!-- Results area -->
+      <div
+        id="results"
+        class="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200 min-h-[100px] text-gray-700"
+      >
+        <p class="text-center text-gray-500">Your results will appear here.</p>
+      </div>
+    </div>
+
+    <script>
+      // --- 1. Get Element References ---
+      const userNameInput = document.getElementById("userName");
+      const userNumberInput = document.getElementById("userNumber");
+      const baseNumberInput = document.getElementById("baseNumber"); // New input for base number
+      const calculateBtn = document.getElementById("calculateBtn");
+      const resultsDiv = document.getElementById("results");
+
+      // --- 2. Event Listener ---
+      calculateBtn.addEventListener("click", () => {
+        // --- 3. Get User Input ---
+        const name = userNameInput.value;
+        const numberStr = userNumberInput.value;
+        const baseNumberStr = baseNumberInput.value;
+
+        // --- 4. Input Validation ---
+        if (!name.trim() || !numberStr.trim()) {
+          resultsDiv.innerHTML = `<p class="text-red-500 font-semibold text-center">Please enter your name and your number.</p>`;
+          return;
+        }
+
+        // --- 5. Determine Base Number ---
+        // Use the user's base number if provided, otherwise default to 42.
+        let baseNumber = 42;
+        if (baseNumberStr.trim() !== "") {
+          const parsedBase = parseFloat(baseNumberStr);
+          if (isNaN(parsedBase)) {
+            resultsDiv.innerHTML = `<p class="text-red-500 font-semibold text-center">Please enter a valid base number.</p>`;
+            return;
+          }
+          baseNumber = parsedBase;
+        }
+
+        // Convert the user's main number.
+        const userNumber = parseFloat(numberStr);
+        if (isNaN(userNumber)) {
+          resultsDiv.innerHTML = `<p class="text-red-500 font-semibold text-center">Please enter a valid number for calculation.</p>`;
+          return;
+        }
+
+        // --- 6. Arithmetic Calculations ---
+        const sum = baseNumber + userNumber;
+        const difference = baseNumber - userNumber;
+        const product = baseNumber * userNumber;
+
+        // Handle division by zero.
+        let quotient;
+        if (userNumber === 0) {
+          quotient = "Cannot divide by zero";
+        } else {
+          quotient = (baseNumber / userNumber).toFixed(2);
+        }
+
+        // --- 7. Display Results ---
+        resultsDiv.innerHTML = `
+                <h2 class="text-lg font-semibold mb-2 text-gray-800">Hello, ${name}!</h2>
+                <p class="mb-1">The base number is <strong>${baseNumber}</strong> and your number is <strong>${userNumber}</strong>.</p>
+                <ul class="list-disc list-inside space-y-1 mt-3">
+                    <li><strong>Sum:</strong> ${baseNumber} + ${userNumber} = ${sum}</li>
+                    <li><strong>Difference:</strong> ${baseNumber} - ${userNumber} = ${difference}</li>
+                    <li><strong>Product:</strong> ${baseNumber} * ${userNumber} = ${product}</li>
+                    <li><strong>Quotient:</strong> ${baseNumber} / ${userNumber} = ${quotient}</li>
+                </ul>
+            `;
+      });
+    </script>
+  </body>
+</html>

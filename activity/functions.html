@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Functions & Arrays Demo</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Using the Inter font from Google Fonts */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen"
+  >
+    <div
+      class="w-full max-w-2xl mx-auto p-8 bg-white rounded-2xl shadow-lg space-y-8"
+    >
+      <!-- Part A: Greet User Function -->
+      <div class="border-b border-gray-200 pb-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">
+          1. Greet User Function
+        </h2>
+        <p class="text-gray-600 mb-4">
+          Enter your name and click the button to see a personalized greeting.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="text"
+            id="userName"
+            placeholder="Enter your name"
+            class="flex-grow w-full px-4 py-2 text-gray-700 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+          />
+          <button
+            onclick="greetUser()"
+            class="w-full sm:w-auto bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-200 shadow"
+          >
+            Greet Me
+          </button>
+        </div>
+        <p
+          id="greetingOutput"
+          class="mt-4 text-lg font-medium text-blue-700 h-6"
+        ></p>
+      </div>
+
+      <!-- Part B: Favorite Fruits Array -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">
+          2. Favorite Fruits Array
+        </h2>
+        <p class="text-gray-600 mb-4">
+          Enter three of your favorite fruits to display them in an array.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <!-- Input fields for the three fruits -->
+          <input
+            type="text"
+            id="fruit1"
+            placeholder="First fruit"
+            class="px-4 py-2 text-gray-700 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
+          />
+          <input
+            type="text"
+            id="fruit2"
+            placeholder="Second fruit"
+            class="px-4 py-2 text-gray-700 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
+          />
+          <input
+            type="text"
+            id="fruit3"
+            placeholder="Third fruit"
+            class="px-4 py-2 text-gray-700 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
+          />
+        </div>
+        <button
+          onclick="displayFruits()"
+          class="w-full bg-green-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-200 shadow"
+        >
+          Show Fruits
+        </button>
+        <p
+          id="fruitsOutput"
+          class="mt-4 text-lg font-medium text-green-700 h-6"
+        ></p>
+      </div>
+    </div>
+
+    <script>
+      // --- Function to greet the user ---
+      // This function takes the name from the input field and displays a greeting.
+      function greetUser() {
+        // Get the input element by its ID
+        const nameInput = document.getElementById("userName");
+        // Get the output paragraph element
+        const outputElement = document.getElementById("greetingOutput");
+
+        // Get the trimmed value from the input field
+        const name = nameInput.value.trim();
+
+        // Check if a name was entered
+        if (name) {
+          // If a name exists, display the personalized greeting
+          outputElement.textContent = `Hello, ${name}!`;
+        } else {
+          // If no name is entered, prompt the user
+          outputElement.textContent = "Please enter your name.";
+        }
+      }
+
+      // --- Function to create and display a fruit array ---
+      // This function collects fruit names from three input fields,
+      // puts them into an array, and displays the array.
+      function displayFruits() {
+        // Get the values from the three fruit input fields
+        const fruit1 = document.getElementById("fruit1").value.trim();
+        const fruit2 = document.getElementById("fruit2").value.trim();
+        const fruit3 = document.getElementById("fruit3").value.trim();
+
+        // Get the output paragraph element
+        const outputElement = document.getElementById("fruitsOutput");
+
+        // Check if all three fruit fields are filled
+        if (fruit1 && fruit2 && fruit3) {
+          // Create an array and add the fruits to it
+          const favoriteFruits = [fruit1, fruit2, fruit3];
+
+          // Display the array as a string
+          // JSON.stringify is a nice way to format arrays for display
+          outputElement.textContent = `Your fruits: ${JSON.stringify(
+            favoriteFruits
+          )}`;
+        } else {
+          // If any field is empty, show an error message
+          outputElement.textContent = "Please enter three fruits.";
+        }
+      }
+    </script>
+  </body>
+</html>

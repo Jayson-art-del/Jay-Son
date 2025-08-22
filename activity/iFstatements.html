@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Positive or Negative Number Checker</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Use Inter as the default font */
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md mx-4">
+      <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+        Positive or Negative?
+      </h1>
+
+      <!-- Input section -->
+      <div class="mb-6">
+        <label
+          for="numberInput"
+          class="block text-sm font-medium text-gray-700 mb-2"
+          >Enter a number:</label
+        >
+        <input
+          type="number"
+          id="numberInput"
+          placeholder="e.g., 5, -10, 0"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+        />
+      </div>
+
+      <!-- Button to trigger the check -->
+      <button
+        id="checkButton"
+        class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-200 ease-in-out shadow-md"
+      >
+        Check Number
+      </button>
+
+      <!-- Results Section -->
+      <div class="mt-8 space-y-4">
+        <!-- Result from if statement -->
+        <div
+          id="ifResultContainer"
+          class="p-4 bg-gray-50 rounded-lg border border-gray-200 hidden"
+        >
+          <h2 class="font-semibold text-gray-700 mb-1">
+            Using if...else Statement:
+          </h2>
+          <p id="ifResult" class="text-gray-600"></p>
+        </div>
+
+        <!-- Result from ternary operator -->
+        <div
+          id="ternaryResultContainer"
+          class="p-4 bg-gray-50 rounded-lg border border-gray-200 hidden"
+        >
+          <h2 class="font-semibold text-gray-700 mb-1">
+            Using Ternary Operator:
+          </h2>
+          <p id="ternaryResult" class="text-gray-600"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Get references to the HTML elements
+      const numberInput = document.getElementById("numberInput");
+      const checkButton = document.getElementById("checkButton");
+
+      const ifResultContainer = document.getElementById("ifResultContainer");
+      const ifResult = document.getElementById("ifResult");
+
+      const ternaryResultContainer = document.getElementById(
+        "ternaryResultContainer"
+      );
+      const ternaryResult = document.getElementById("ternaryResult");
+
+      // Function to handle the check when the button is clicked
+      function checkNumber() {
+        const inputValue = numberInput.value;
+
+        // Check if the input is empty
+        if (inputValue === "") {
+          // Hide results if input is cleared
+          ifResultContainer.classList.add("hidden");
+          ternaryResultContainer.classList.add("hidden");
+          return;
+        }
+
+        const num = parseFloat(inputValue);
+
+        // --- 1. Using an if...else statement ---
+        let ifMessage = "";
+        if (num > 0) {
+          ifMessage = `The number ${num} is positive.`;
+        } else if (num < 0) {
+          ifMessage = `The number ${num} is negative.`;
+        } else if (num === 0) {
+          ifMessage = `The number is zero.`;
+        } else {
+          // This handles cases where the input is not a valid number (e.g., text)
+          ifMessage = `'${inputValue}' is not a valid number.`;
+        }
+
+        // Display the result for the if statement
+        ifResult.textContent = ifMessage;
+        ifResultContainer.classList.remove("hidden");
+
+        // --- 2. Using the ternary operator ---
+        // Note: Ternary operators are best for simple true/false logic.
+        // For multiple conditions like positive/negative/zero, nested ternaries can be hard to read.
+        // An if/else statement is often more readable for this specific case.
+        let ternaryMessage = "";
+        if (!isNaN(num)) {
+          // First check if it's a number
+          ternaryMessage =
+            num > 0
+              ? `The number ${num} is positive.`
+              : num < 0
+              ? `The number ${num} is negative.`
+              : `The number is zero.`;
+        } else {
+          ternaryMessage = `'${inputValue}' is not a valid number.`;
+        }
+
+        // Display the result for the ternary operator
+        ternaryResult.textContent = ternaryMessage;
+        ternaryResultContainer.classList.remove("hidden");
+      }
+
+      // Add event listener to the button
+      checkButton.addEventListener("click", checkNumber);
+
+      // Optional: Allow pressing 'Enter' in the input field to trigger the check
+      numberInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          checkNumber();
+        }
+      });
+    </script>
+  </body>
+</html>
